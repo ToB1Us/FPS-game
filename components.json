@@ -1,0 +1,111 @@
+# Tactical FPS - First Person Shooter
+
+A realistic first-person tactical shooter game built with **Three.js** (WebGL) and **Tauri** desktop framework.
+
+## Features
+
+### Weapon Arsenal (13 Weapons)
+
+| Category | Weapons |
+|----------|---------|
+| **Pistols** | Glock 18, Desert Eagle, M1911 |
+| **Assault Rifles** | M4A1, AK-47, SCAR-H |
+| **Rifles** | M16A4, AUG A3 |
+| **Sniper Rifles** | AWP, Barrett .50 |
+| **Light Machine Guns** | M249 SAW, RPK-74 |
+
+### Game Mechanics
+
+- **First-person controls** with mouse look and WASD movement
+- **ADS (Aim Down Sights)** with right-click for precision aiming
+- **Dynamic recoil system** unique to each weapon
+- **Weapon switching** via number keys 1-5
+- **Wave-based enemy system** with increasing difficulty
+- **Headshot detection** with bonus damage
+- **Reload mechanics** with timing
+- **Collision system** for walls, crates, and obstacles
+- **Particle effects** for blood, sparks, and bullet tracers
+- **Procedural sound effects** generated in real-time
+- **Kill feed** with headshot indicators
+
+## Controls
+
+| Key | Action |
+|-----|--------|
+| `W A S D` | Move |
+| `Mouse` | Look around |
+| `Left Click` | Fire weapon |
+| `Right Click` | Aim Down Sights |
+| `R` | Reload |
+| `1` - `5` | Switch weapon |
+| `ESC` | Pause / Release mouse |
+
+## Getting the .EXE
+
+### Option 1: GitHub Actions (Easiest)
+
+1. Fork this repository to your GitHub account
+2. Go to **Actions** tab
+3. Select **Build Tactical FPS Game** workflow
+4. Click **Run workflow**
+5. Download the artifact `Tactical-FPS-Windows`
+
+### Option 2: Build Locally
+
+**Prerequisites:**
+- [Node.js 20+](https://nodejs.org/)
+- [Rust](https://rustup.rs/) (install via `rustup`)
+
+```bash
+# Install dependencies
+npm install
+
+# Install Tauri CLI
+cargo install tauri-cli
+
+# Build the game (creates .exe)
+cargo tauri build
+
+# Output:
+# src-tauri/target/release/tactical-fps-game.exe
+# src-tauri/target/release/bundle/msi/*.msi  (installer)
+```
+
+## Development
+
+```bash
+# Run in development mode
+npm run tauri dev
+```
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| 3D Engine | Three.js (WebGL) |
+| Frontend | React 19 + TypeScript |
+| Desktop | Tauri v2 (Rust) |
+| Styling | Tailwind CSS |
+| Build | Vite |
+
+## Project Structure
+
+```
+.
+├── src/
+│   ├── game/
+│   │   ├── Game.ts          # Main 3D game engine
+│   │   ├── GameCanvas.tsx   # React wrapper
+│   │   └── weapons.ts       # Weapon definitions (13 weapons)
+│   ├── components/hud/
+│   │   ├── HUD.tsx          # In-game HUD
+│   │   └── MenuScreen.tsx   # Main menu
+│   └── App.tsx
+├── src-tauri/               # Rust backend
+│   └── src/main.rs
+└── .github/workflows/       # CI/CD for .exe builds
+```
+
+## License
+
+MIT License
